@@ -1,0 +1,39 @@
+// supervised-service.atto — sketch of an actor-native supervised service.
+//
+// Mirrors the attos-services contract (docs/SUPERVISION.md):
+//   * a durable actor is a supervised child with a restart policy,
+//   * the supervisor restarts only the failed child (one_for_one),
+//   * restart intensity throttles a storm before it takes the tree down.
+//
+// This file is a syntax sketch; it is not executed by anything yet.
+
+// A supervised worker: a durable actor whose state survives restarts.
+define durable actor CountingWorker as
+    state count: int = 0;
+
+    receive(ActorMail<int> mail): void {
+        // handler body: each mail increments the counter; on restart the
+        // supervisor re-runs this actor's boot and the count is recovered
+        // from the durable state store.
+    }
+end
+
+// The supervision policy is attached to the worker below; today the Atto
+// surface only spells out actors and functions, so the policy is expressed
+// as documented constants:
+//   restart: one_for_one; intensity: max_restarts = 2, period = 50.
+
+// A supervisor owns its children and restarts only the failed one.
+define durable actor WorkerSupervisor as
+    state children: int = 0;
+
+    receive(ActorMail<int> mail): void {
+        // handler body: on child crash, restart just that child under the
+        // policy above; throttle when the intensity window is exceeded.
+    }
+end
+
+pub fnc main(): int {
+    // Boot the supervisor tree: one counting worker under one_for_one.
+    return 0;
+}
