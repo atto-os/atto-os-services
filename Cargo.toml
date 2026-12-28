@@ -1,0 +1,8 @@
+[package]
+name = "attos-services"
+version = "0.1.0"
+edition = "2021"
+description = "Supervision tree for actor-native OS services: one_for_one restart with intensity/period throttling"
+license = "MIT"
+
+[dependencies]
